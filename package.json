@@ -1,6 +1,6 @@
 {
   "name": "@mohmad-dev/envpilot",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Zero-dependency .env auditor, secret leak detector, env drift comparator, and Laravel/Next.js config validator (CLI + TypeScript library).",
   "keywords": [
     "env",
@@ -53,7 +53,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ],
   "publishConfig": {
     "access": "public"

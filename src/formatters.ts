@@ -1,6 +1,6 @@
 import type { AuditReport, DiffResult, Finding, Severity } from './types.js';
 
-export const ENVPILOT_VERSION = '1.0.0';
+export const ENVPILOT_VERSION = '1.0.1';
 
 const ANSI = {
   reset: '\x1b[0m',

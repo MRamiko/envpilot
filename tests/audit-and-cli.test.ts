@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { auditProject } from '../src/audit.js';
-import { formatReport } from '../src/formatters.js';
+import { ENVPILOT_VERSION, formatReport } from '../src/formatters.js';
 
 const tempDirs: string[] = [];
 
@@ -77,7 +77,7 @@ describe('auditProject, formatters, and usage scan', () => {
     expect(sarif.runs[0]?.results.length).toBeGreaterThan(0);
 
     const pretty = formatReport(report, 'pretty', { color: false });
-    expect(pretty).toContain('EnvPilot v1.0.0');
+    expect(pretty).toContain(`EnvPilot v${ENVPILOT_VERSION}`);
     expect(pretty).toContain('CODE_ENV_MISSING_IN_ENV');
   });
 
@@ -92,7 +92,7 @@ describe('auditProject, formatters, and usage scan', () => {
     }
 
     const ver = execFileSync(process.execPath, [cliDist, '--version'], { encoding: 'utf8' }).trim();
-    expect(ver).toBe('1.0.0');
+    expect(ver).toBe(ENVPILOT_VERSION);
 
     execFileSync(process.execPath, [cliDist, 'init', dir], { encoding: 'utf8' });
     const generated = fs.readFileSync(path.join(dir, '.env.example'), 'utf8');
