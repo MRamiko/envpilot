@@ -33,7 +33,10 @@ export function parseEnv(content: string): ParsedEnv {
   const lines = normalized.split('\n');
 
   const entries: EnvEntry[] = [];
-  const map: Record<string, EnvEntry> = {};
+  // Null-prototype map: env keys are untrusted input, and a key like
+  // "__proto__" or "constructor" must be stored/looked up as data, not
+  // resolved through Object.prototype.
+  const map: Record<string, EnvEntry> = Object.create(null);
   const lineTracker = new Map<string, number[]>();
 
   let index = 0;

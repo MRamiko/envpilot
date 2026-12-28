@@ -61,3 +61,14 @@ describe('maskSecret and isPlaceholderValue', () => {
     expect(isPlaceholderValue('production-strong-random-value-99')).toBe(false);
   });
 });
+
+describe('parseEnv prototype-key safety', () => {
+  it('stores __proto__/constructor keys as data, not prototype members', () => {
+    const parsed = parseEnv('__proto__=polluted\nconstructor=also-data\nNORMAL=1');
+    expect(Object.hasOwn(parsed.map, '__proto__')).toBe(true);
+    expect(parsed.map['__proto__']?.value).toBe('polluted');
+    expect(parsed.map['constructor']?.value).toBe('also-data');
+    expect(parsed.map['missing']).toBeUndefined();
+    expect(({} as Record<string, unknown>)['polluted']).toBeUndefined();
+  });
+});
